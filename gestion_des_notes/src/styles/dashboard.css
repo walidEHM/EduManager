@@ -1,0 +1,451 @@
+
+/* =========================
+   DASHBOARD GENERAL
+========================= */
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  color: #1E293B;
+}
+
+/* =========================
+   BIENVENUE
+========================= */
+
+.dashboard-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 7px;
+  color: #1E293B;
+}
+
+.dashboard-welcome p {
+  font-size: 13px;
+  color: #64748B;
+  margin: 0;
+}
+
+.academic-year {
+  background: #EAF2FF;
+  color: #2563EB;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================
+   CARTES STATISTIQUES
+========================= */
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid #E8EDF4;
+  border-radius: 10px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.stat-icon.blue {
+  background: #E8F1FF;
+  color: #2563EB;
+}
+
+.stat-icon.purple {
+  background: #F1EAFE;
+  color: #8B5CF6;
+}
+
+.stat-icon.green {
+  background: #E5F8EF;
+  color: #16A34A;
+}
+
+.stat-icon.orange {
+  background: #FFF2DD;
+  color: #EA8A16;
+}
+
+.stat-information {
+  min-width: 0;
+}
+
+.stat-information p {
+  font-size: 11px;
+  color: #64748B;
+  margin: 0 0 7px;
+  line-height: 1.4;
+}
+
+.stat-information h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #1E293B;
+}
+
+.stat-indicator {
+  margin-left: auto;
+  color: #16A34A;
+  flex-shrink: 0;
+}
+
+/* =========================
+   CARTES GENERALES
+========================= */
+
+.dashboard-card {
+  background: #FFFFFF;
+  border: 1px solid #E8EDF4;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-heading h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 0;
+}
+
+.section-heading p {
+  font-size: 11px;
+  color: #94A3B8;
+  margin: 5px 0 0;
+}
+
+.section-heading select {
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 7px;
+  font-size: 11px;
+  color: #475569;
+  background: #FFFFFF;
+}
+
+/* =========================
+   PARTIE CENTRALE
+========================= */
+
+.dashboard-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 16px;
+}
+
+/* GRAPHIQUE */
+
+.chart-container {
+  display: flex;
+  height: 190px;
+  gap: 12px;
+}
+
+.chart-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #94A3B8;
+  padding-bottom: 23px;
+}
+
+.chart-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-image: linear-gradient(
+    to bottom,
+    #EEF2F7 1px,
+    transparent 1px
+  );
+  background-size: 100% 25%;
+  background-position: top;
+  background-repeat: repeat-y;
+}
+
+.performance-svg {
+  width: 100%;
+  height: 155px;
+  overflow: visible;
+}
+
+.chart-months {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #94A3B8;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #64748B;
+  margin-top: 15px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  background: #2680E8;
+  border-radius: 50%;
+}
+
+/* =========================
+   VALIDATIONS
+========================= */
+
+.pending-count {
+  background: #FFF0D9;
+  color: #D97706;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.validation-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.validation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.validation-information {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.validation-information strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.validation-information span {
+  font-size: 10px;
+  color: #94A3B8;
+}
+
+.validate-button {
+  background: #EAF2FF;
+  color: #2563EB;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.validate-button:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.view-all-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #2563EB;
+  font-size: 11px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+/* =========================
+   PARTIE INFERIEURE
+========================= */
+
+.dashboard-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ACTIVITES */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.activity-icon {
+  width: 32px;
+  height: 32px;
+  background: #E8F1FF;
+  color: #2563EB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-information p {
+  font-size: 11px;
+  color: #334155;
+  margin: 0 0 5px;
+  line-height: 1.5;
+}
+
+.activity-information span {
+  font-size: 10px;
+  color: #94A3B8;
+}
+
+/* ECHEANCES */
+
+.deadline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.deadline-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.deadline-date {
+  min-width: 55px;
+  padding: 8px 5px;
+  background: #EFF6FF;
+  color: #2563EB;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.deadline-information {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.deadline-information strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.deadline-information span {
+  font-size: 10px;
+  color: #94A3B8;
+}
+
+/* =========================
+   RESPONSIVE TABLETTE
+========================= */
+
+@media (max-width: 1100px) {
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-middle {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 650px) {
+  .dashboard-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 18px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .dashboard-card {
+    padding: 14px;
+  }
+
+  .chart-container {
+    height: 170px;
+  }
+}
