@@ -1,16 +1,39 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useDataMode } from "../../services/dataMode.js";
+import { useAuth } from "../../services/auth.jsx";
+import { ApiError } from "../../services/api.js";
 import { Eye, EyeOff } from "lucide-react";
 import "../../styles/auth.css";
 
 function Login() {
+  const navigate = useNavigate();
   const dataMode = useDataMode();
+  const { login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
-  function handleSubmit(event) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  async function handleSubmit(event) {
     event.preventDefault();
-    setMessage(dataMode === "mock" ? "Mode fictif : formulaire prêt pour la démonstration." : "Route API de connexion à définir ; aucune requête envoyée.");
+    setMessage("");
+    if (dataMode === "mock") {
+      setMessage("Mode fictif : aucune vérification de compte n’est effectuée.");
+      return;
+    }
+    const formData = new FormData(event.currentTarget);
+    setIsSubmitting(true);
+    try {
+      await login({
+        email: String(formData.get("identifier") || "").trim(),
+        mot_de_passe: String(formData.get("password") || ""),
+      });
+      navigate("/", { replace: true });
+    } catch (error) {
+      setMessage(error instanceof ApiError ? error.message : "La connexion a échoué. Réessaie.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -51,7 +74,7 @@ function Login() {
             <Link to="/mot-de-passe-oublie">Mot de passe oublié ?</Link>
           </div>
 
-          <button className="auth-submit" type="submit">Se connecter</button>
+          <button className="auth-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? "Connexion…" : "Se connecter"}</button>
           <p className="auth-footnote">Mode actuel : {dataMode === "mock" ? "démonstration" : "API"}. Le choix se modifie dans Paramètres &gt; Données et intégration.</p>
           {message && <p className="auth-message" role="status">{message}</p>}
         </form>

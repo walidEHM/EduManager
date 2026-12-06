@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -6,6 +6,8 @@ import Subjects from "./pages/subjects.jsx";
 import Login from "./pages/auth/login.jsx";
 import ForgotPassword from "./pages/auth/forgotpassword.jsx";
 import ResetPassword from "./pages/auth/resetpassword.jsx";
+import { AuthProvider, useAuth } from "./services/auth.jsx";
+import { useDataMode } from "./services/dataMode.js";
 import UsersPage from "./pages/UsersPage.jsx";
 import {
   EvaluationsPage,
@@ -29,12 +31,16 @@ function PlaceholderPage() {
 }
 
 function DashboardPage({ children }) {
+  const { user } = useAuth();
+  const dataMode = useDataMode();
+  if (dataMode === "api" && !user) return <Navigate to="/login" replace />;
   return <DashboardLayout>{children}</DashboardLayout>;
 }
 
 function App() {
   return (
     <BrowserRouter>
+      <AuthProvider>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
@@ -58,6 +64,7 @@ function App() {
 
         <Route path="*" element={<DashboardPage><PlaceholderPage /></DashboardPage>} />
       </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

@@ -1,18 +1,31 @@
 
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
   Bell,
   ChevronDown,
-  UserRound
+  UserRound,
+  LogOut
 } from "lucide-react";
+import { useAuth } from "../services/auth.jsx";
+import { useDataMode } from "../services/dataMode.js";
 
 import "../styles/navbar.css";
 
 function Navbar() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  const dataMode = useDataMode();
   const [search, setSearch] = useState("");
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const roleNames = { 1: "Directeur", 2: "Administrateur pédagogique", 3: "Enseignant", 4: "Élève" };
+  async function handleLogout() {
+    setIsLoggingOut(true);
+    try { await logout(); } catch { /* l'interface est déconnectée même si le serveur est momentanément indisponible */ }
+    navigate("/login", { replace: true });
+  }
   const pageTitles = {
     "/": "Tableau de bord",
     "/matieres": "Matières et coefficients",
@@ -72,17 +85,22 @@ function Navbar() {
 
           <div className="profile-details">
             <span className="profile-name">
-              M. Robert Dupont
+              {dataMode === "api" ? (user?.email || "Compte connecté") : "M. Robert Dupont"}
             </span>
 
             <span className="profile-role">
-              Directeur Académique
+              {dataMode === "api" ? (roleNames[user?.id_role] || "Utilisateur") : "Directeur Académique"}
             </span>
           </div>
 
           <ChevronDown size={17} />
 
         </Link>
+
+        {dataMode === "api" && user && <button className="navbar-logout" type="button" onClick={handleLogout} disabled={isLoggingOut} aria-label="Se déconnecter" title="Se déconnecter">
+          <LogOut size={18} />
+          <span>{isLoggingOut ? "Déconnexion…" : "Déconnexion"}</span>
+        </button>}
 
       </div>
     </header>

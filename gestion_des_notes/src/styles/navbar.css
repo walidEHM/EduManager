@@ -137,6 +137,24 @@
   color: #64748B;
 }
 
+.navbar-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.navbar-logout:hover { background: #f8fafc; }
+.navbar-logout:disabled { opacity: .65; cursor: wait; }
+
 /* RESPONSIVE */
 
 @media (max-width: 768px) {
@@ -160,6 +178,8 @@
   .navbar-profile > svg {
     display: none;
   }
+  .navbar-logout span { display: none; }
+  .navbar-logout { padding: 8px; }
 }
 
 @media (max-width: 400px) {
