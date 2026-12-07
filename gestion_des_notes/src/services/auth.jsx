@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import api, { ApiError } from "./api.js";
 import { useDataMode } from "./dataMode.js";
+import { AuthContext } from "./authContext.js";
 
-const AuthContext = createContext(null);
 const AUTH_USER_KEY = "edumanager.authUser.v1";
 const AUTH_EXPIRED_EVENT = "edumanager:auth-expired";
 
@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener(AUTH_EXPIRED_EVENT, expire);
   }, []);
 
-  async function login(credentials) {
+  const login = useCallback(async (credentials) => {
     const response = await api.post("/connexion", credentials);
     const nextUser = response.data?.data?.utilisateur;
     if (response.data?.success !== true || !Number.isInteger(nextUser?.id) || !Number.isInteger(nextUser?.id_role)) {
@@ -39,25 +39,18 @@ export function AuthProvider({ children }) {
     setUser(nextUser);
     try { sessionStorage.setItem(AUTH_USER_KEY, JSON.stringify(nextUser)); } catch { /* session conservée en mémoire */ }
     return nextUser;
-  }
+  }, []);
 
-  async function logout() {
+  const logout = useCallback(async () => {
     try {
       if (dataMode === "api") await api.post("/deconnexion");
     } finally {
       setUser(null);
       try { sessionStorage.removeItem(AUTH_USER_KEY); } catch { /* stockage indisponible */ }
     }
-  }
+  }, [dataMode]);
 
-  const value = useMemo(() => ({ user, login, logout }), [user, dataMode]);
+  const value = useMemo(() => ({ user, login, logout }), [user, login, logout]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth doit être utilisé dans AuthProvider.");
-  return context;
-}
-
-export const authExpiredEvent = AUTH_EXPIRED_EVENT;

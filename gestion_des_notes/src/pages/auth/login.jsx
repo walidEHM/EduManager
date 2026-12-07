@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useDataMode } from "../../services/dataMode.js";
-import { useAuth } from "../../services/auth.jsx";
+import { useAuth } from "../../services/authContext.js";
 import { ApiError } from "../../services/api.js";
 import { Eye, EyeOff } from "lucide-react";
 import "../../styles/auth.css";

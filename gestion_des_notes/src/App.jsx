@@ -6,7 +6,8 @@ import Subjects from "./pages/subjects.jsx";
 import Login from "./pages/auth/login.jsx";
 import ForgotPassword from "./pages/auth/forgotpassword.jsx";
 import ResetPassword from "./pages/auth/resetpassword.jsx";
-import { AuthProvider, useAuth } from "./services/auth.jsx";
+import { AuthProvider } from "./services/auth.jsx";
+import { useAuth } from "./services/authContext.js";
 import { useDataMode } from "./services/dataMode.js";
 import UsersPage from "./pages/UsersPage.jsx";
 import {

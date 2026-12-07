@@ -8,7 +8,7 @@ import {
   UserRound,
   LogOut
 } from "lucide-react";
-import { useAuth } from "../services/auth.jsx";
+import { useAuth } from "../services/authContext.js";
 import { useDataMode } from "../services/dataMode.js";
 
 import "../styles/navbar.css";
