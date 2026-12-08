@@ -1,0 +1,65 @@
+<?php
+class Eleve
+{
+    private PDO $pdo;
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+    }
+    public function obtenirTous(): array
+    {
+        $requete = $this->pdo->query(
+            "SELECT id, matricule, nom, prenom, date_naissance
+             FROM eleve
+             ORDER BY nom ASC, prenom ASC"
+        );
+        return $requete->fetchAll();
+    }
+    public function obtenirParId(int $id): array|false
+    {
+        $requete = $this->pdo->prepare(
+            "SELECT id, matricule, nom, prenom, date_naissance
+             FROM eleve
+             WHERE id = :id"
+        );
+        $requete->execute(['id' => $id]);
+        return $requete->fetch();
+    }
+    public function ajouter(string $matricule, string $nom, string $prenom, string $dateNaissance): int {
+        $requete = $this->pdo->prepare(
+            "INSERT INTO eleve (matricule, nom, prenom, date_naissance)
+             VALUES (:matricule, :nom, :prenom, :date_naissance)"
+        );
+        $requete->execute([
+            'matricule' => $matricule,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'date_naissance' => $dateNaissance
+        ]);
+        return (int) $this->pdo->lastInsertId();
+    }
+    public function modifier(int $id, string $matricule, string $nom, string $prenom, string $dateNaissance): bool {
+        $requete = $this->pdo->prepare(
+            "UPDATE eleve
+             SET matricule = :matricule,
+                 nom = :nom,
+                 prenom = :prenom,
+                 date_naissance = :date_naissance
+             WHERE id = :id"
+        );
+        return $requete->execute([
+            'id' => $id,
+            'matricule' => $matricule,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'date_naissance' => $dateNaissance
+        ]);
+    }
+    public function supprimer(int $id): bool
+    {
+        $requete = $this->pdo->prepare(
+            "DELETE FROM eleve WHERE id = :id"
+        );
+        return $requete->execute(['id' => $id]);
+    }
+}
