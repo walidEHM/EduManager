@@ -12,6 +12,10 @@ import {
   Activity
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import api from "../services/api.js";
+import { useDataMode } from "../services/dataMode.js";
+import { useAuth } from "../services/authContext.js";
 
 import "../styles/dashboard.css";
 
@@ -332,6 +336,32 @@ function AcademicDeadlines() {
 // Page principale
 
 function Dashboard() {
+  const dataMode = useDataMode();
+  const { user } = useAuth();
+  const [liveCounts, setLiveCounts] = useState(null);
+  const [apiError, setApiError] = useState("");
+  useEffect(() => {
+    if (dataMode !== "api") { setLiveCounts(null); return; }
+    let active = true;
+    api.get("/tableau-de-bord").then((response) => {
+      if (response.data?.success !== true || !response.data.data || typeof response.data.data !== "object") throw new Error("Réponse invalide du tableau de bord.");
+      if (!active) return;
+      setLiveCounts(response.data.data);
+      setApiError("");
+    }).catch((err) => { if (active) { setLiveCounts(null); setApiError(err.message || "Le tableau de bord ne peut pas joindre l’API."); } });
+    return () => { active = false; };
+  }, [dataMode]);
+  const liveStatistics = dataMode === "api" && liveCounts ? (() => {
+    const role = Number(liveCounts.role);
+    const counters = role === 1 || role === 2
+      ? [["Nombre d’élèves", liveCounts.eleves], ["Nombre d’enseignants", liveCounts.enseignants], ["Évaluations", liveCounts.evaluations], ["Notes en attente", liveCounts.notes_en_attente]]
+      : role === 3
+        ? [["Mes évaluations", liveCounts.evaluations], ["Mes notes en attente", liveCounts.notes_en_attente]]
+        : role === 4
+          ? [["Mes notes", liveCounts.notes], ["Mes bulletins", liveCounts.bulletins]]
+          : [["Enfants associés", liveCounts.enfants]];
+    return counters.map(([title, value], index) => ({ ...statistics[index], title, value: Number(value || 0).toLocaleString("fr-FR") }));
+  })() : dataMode === "api" ? statistics.slice(0, 0) : statistics;
   return (
     <div className="dashboard-page">
 
@@ -339,7 +369,7 @@ function Dashboard() {
 
       <div className="dashboard-welcome">
         <div>
-          <h1>Bienvenue sur EduManager, M. Robert Dupont</h1>
+          <h1>{dataMode === "api" ? `Bienvenue sur EduManager${user?.email ? `, ${user.email}` : ""}` : "Bienvenue sur EduManager, M. Robert Dupont"}</h1>
 
           <p>
             Voici un aperçu de l'activité académique
@@ -348,7 +378,7 @@ function Dashboard() {
         </div>
 
         <span className="academic-year">
-          Année scolaire 2026-2027
+            {dataMode === "api" ? (liveCounts?.utilisateur?.role || "Données du compte") : "Année scolaire 2026-2027"}
         </span>
       </div>
 
@@ -356,31 +386,20 @@ function Dashboard() {
 
       <div className="statistics-grid">
 
-        {statistics.map((item, index) => (
+        {liveStatistics.map((item, index) => (
           <StatCard key={index} item={item} />
         ))}
 
       </div>
 
+      {apiError && <p className="dashboard-api-error" role="alert">{apiError}</p>}
+
       {/* Graphique et validations */}
 
-      <div className="dashboard-middle">
-
-        <PerformanceChart />
-
-        <PendingValidations />
-
-      </div>
-
-      {/* Activités et échéances */}
-
-      <div className="dashboard-bottom">
-
-        <RecentActivities />
-
-        <AcademicDeadlines />
-
-      </div>
+      {dataMode === "mock" ? <>
+        <div className="dashboard-middle"><PerformanceChart /><PendingValidations /></div>
+        <div className="dashboard-bottom"><RecentActivities /><AcademicDeadlines /></div>
+      </> : <section className="dashboard-card"><h3>Données du tableau de bord</h3><p>Les indicateurs affichés sont renvoyés par la route tableau-de-bord de l’API. Les activités et échéances ne sont pas fournies par le backend.</p></section>}
 
     </div>
   );

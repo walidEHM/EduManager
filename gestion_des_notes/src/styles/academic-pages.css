@@ -135,8 +135,18 @@
 .grade-entry-card{padding:16px}
 .grade-entry-card>h2{margin:0 0 14px}
 .grade-entry-card .academic-table th,.grade-entry-card .academic-table td{padding:10px}
-.grade-input{max-width:100px}
-.observation-input{min-width:130px}
+.grade-entry-card .academic-table{min-width:980px;table-layout:fixed}
+.grade-entry-card .academic-table th:nth-child(1),.grade-entry-card .academic-table td:nth-child(1){width:18%}
+.grade-entry-card .academic-table th:nth-child(2),.grade-entry-card .academic-table td:nth-child(2){width:18%;white-space:normal}
+.grade-entry-card .academic-table th:nth-child(3),.grade-entry-card .academic-table td:nth-child(3){width:13%}
+.grade-entry-card .academic-table th:nth-child(4),.grade-entry-card .academic-table td:nth-child(4){width:12%}
+.grade-entry-card .academic-table th:nth-child(5),.grade-entry-card .academic-table td:nth-child(5){width:25%}
+.grade-entry-card .academic-table th:nth-child(6),.grade-entry-card .academic-table td:nth-child(6){width:14%}
+.grade-entry-card .academic-table td{vertical-align:middle}
+.grade-entry-card .grade-input{box-sizing:border-box;width:84px;max-width:100%;text-align:center}
+.grade-entry-card .observation-input{box-sizing:border-box;width:100%;min-width:0}
+.grade-selectors{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+@media(max-width:700px){.grade-progress-card{grid-template-columns:minmax(0,1fr)}.grade-entry-card{padding:12px}.grade-entry-card .academic-table-wrap{margin:0;max-width:100%}.grade-actions{width:100%;flex-wrap:wrap}.grade-actions button{flex:1 1 180px}}
 .grade-actions{display:flex;align-items:center;gap:10px}
 .validation-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .validation-filters{display:grid;grid-template-columns:auto repeat(3,minmax(130px,1fr));align-items:end;gap:14px}
@@ -245,3 +255,14 @@
 .bulletin-logo{display:block;width:100%;max-width:180px;height:52px;object-fit:contain;object-position:left center;background:#fff}
 .bulletin-school-name{min-width:0}
 @media(max-width:700px){.bulletin-school-head{grid-template-columns:minmax(140px,1.2fr) minmax(100px,1fr)}}
+
+/* Keep the evaluations view inside the available content width. */
+.academic-page.evaluations-page,.evaluations-page>*{min-width:0;max-width:100%}
+.evaluations-list-card{width:100%;min-width:0;overflow:hidden}
+.evaluations-list-card .evaluation-filters{grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr))}
+.evaluations-list-card .evaluation-search{min-width:0}
+.evaluations-list-card .evaluation-search input{min-width:0}
+.evaluations-list-card .academic-table-wrap{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.evaluations-list-card .academic-table{width:max-content;min-width:1280px}
+@media(max-width:1100px){.evaluations-list-card .evaluation-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.evaluations-list-card .evaluation-filters{grid-template-columns:minmax(0,1fr)}.evaluations-list-card .academic-table{min-width:1180px}}

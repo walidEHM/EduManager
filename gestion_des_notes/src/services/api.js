@@ -5,7 +5,7 @@ export class ApiError extends Error {
     super(message); this.name = "ApiError"; this.status = status; this.code = code; this.details = details;
   }
 }
-export const apiBaseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost/gestion_scolaire/public";
+export const apiBaseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost/gestion_scolaires/public";
 const api = axios.create({ baseURL: apiBaseURL, timeout: 10000, withCredentials: true, headers: { Accept: "application/json", "Content-Type": "application/json" } });
 api.interceptors.response.use((response) => response, (error) => {
   const status = error.response?.status || 0; const payload = error.response?.data;

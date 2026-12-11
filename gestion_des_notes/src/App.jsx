@@ -6,6 +6,7 @@ import Subjects from "./pages/subjects.jsx";
 import Login from "./pages/auth/login.jsx";
 import ForgotPassword from "./pages/auth/forgotpassword.jsx";
 import ResetPassword from "./pages/auth/resetpassword.jsx";
+import ActivateAccount from "./pages/auth/ActivateAccount.jsx";
 import { AuthProvider } from "./services/auth.jsx";
 import { useAuth } from "./services/authContext.js";
 import { useDataMode } from "./services/dataMode.js";
@@ -48,6 +49,7 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reinitialiser-mot-de-passe" element={<ResetPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/activation-compte" element={<ActivateAccount />} />
 
         <Route path="/" element={<DashboardPage><Dashboard /></DashboardPage>} />
         <Route path="/dashboard" element={<DashboardPage><Dashboard /></DashboardPage>} />

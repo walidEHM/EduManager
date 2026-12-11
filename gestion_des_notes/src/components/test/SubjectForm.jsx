@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
+import { useDataMode } from "../../services/dataMode.js";
 
 function SubjectForm({
   subject,
@@ -8,6 +9,7 @@ function SubjectForm({
   error,
   onClose
 }) {
+  const dataMode = useDataMode();
   const [form, setForm] = useState(
     subject || {
       name: "",
@@ -85,7 +87,7 @@ function SubjectForm({
             />
           </label>
 
-          <label>
+          {dataMode !== "api" && <label>
             Code de la matière
 
             <input
@@ -95,9 +97,9 @@ function SubjectForm({
               placeholder="Ex : MAT-A"
               required
             />
-          </label>
+          </label>}
 
-          <div className="subject-form-row">
+          {dataMode !== "api" && <><div className="subject-form-row">
 
             <label>
               Classe
@@ -169,7 +171,7 @@ function SubjectForm({
               />
             </label>
 
-          </div>
+          </div></>}
 
           {error && <p className="subject-form-error" role="alert">{error}</p>}
 
