@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 
+import Accueil from "./pages/Acceuil.jsx";
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Subjects from "./pages/subjects.jsx";
@@ -42,13 +43,13 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
       <Routes>
+        <Route path="/" element={<Accueil />} />
         <Route path="/login" element={<Login />} />
         <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reinitialiser-mot-de-passe" element={<ResetPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
 
-        <Route path="/" element={<DashboardPage><Dashboard /></DashboardPage>} />
         <Route path="/dashboard" element={<DashboardPage><Dashboard /></DashboardPage>} />
         <Route path="/matieres" element={<DashboardPage><Subjects /></DashboardPage>} />
         <Route path="/evaluations" element={<DashboardPage><EvaluationsPage /></DashboardPage>} />

@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap");
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+.accueil {
+  --bleu-nuit: #0a2a5e;
+  --bleu: #1553c7;
+  --bleu-vif: #2f7bff;
+  --bleu-pale: #eaf1ff;
+  --blanc: #ffffff;
+  --texte: #16233b;
+  --texte-doux: #55627a;
+  --trait: #d9e3f6;
+  --titre: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --corps: "Public Sans", "Segoe UI", system-ui, sans-serif;
+
+  font-family: var(--corps);
+  color: var(--texte);
+  background: var(--blanc);
+  line-height: 1.6;
+}
+.accueil *, .accueil *::before, .accueil *::after { box-sizing: border-box; }
+.accueil a { color: inherit; }
+.accueil :focus-visible { outline: 3px solid var(--bleu-vif); outline-offset: 3px; }
+
+/* ---------- Barre de navigation ---------- */
+.accueil .navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem clamp(1.25rem, 5vw, 4rem);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--trait);
+  backdrop-filter: blur(6px);
+}
+.accueil .logo {
+  font-family: var(--titre);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--bleu-nuit);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.accueil .logo-marque {
+  width: 2rem; height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--bleu);
+  color: var(--blanc);
+  display: grid; place-items: center;
+  font-size: 1rem;
+}
+.accueil .menu { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.accueil .menu a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--texte);
+}
+.accueil .menu a:hover { background: var(--bleu-pale); color: var(--bleu); }
+.accueil .menu .btn-connexion {
+  margin-left: 0.5rem;
+  background: var(--bleu);
+  color: var(--blanc);
+  font-weight: 600;
+}
+.accueil .menu .btn-connexion:hover { background: var(--bleu-nuit); color: var(--blanc); }
+
+.accueil .burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--trait);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--bleu-nuit);
+  cursor: pointer;
+}
+
+/* ---------- Hero avec photo ---------- */
+/* La photo doit être dans public/images/eleves.jpg */
+.accueil .hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 7rem clamp(1.25rem, 5vw, 4rem) 4rem;
+  color: var(--blanc);
+  background:
+    linear-gradient(100deg, rgba(10, 42, 94, 0.92) 0%, rgba(21, 83, 199, 0.72) 55%, rgba(21, 83, 199, 0.25) 100%),
+    url("/eleve.jpeg") center / cover no-repeat,
+    var(--bleu-nuit);
+}
+.accueil .hero-contenu { max-width: 40rem; }
+.accueil .hero h1 {
+  font-family: var(--titre);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+.accueil .hero p {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: #e3edff;
+}
+.accueil .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.accueil .btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.accueil .btn-plein { background: var(--blanc); color: var(--bleu-nuit); }
+.accueil .btn-plein:hover { background: var(--bleu-pale); }
+.accueil .btn-contour { border-color: rgba(255, 255, 255, 0.8); color: var(--blanc); }
+.accueil .btn-contour:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* ---------- Sections ---------- */
+.accueil section { padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); }
+.accueil .hero { padding-top: 7rem; }
+.accueil .conteneur { max-width: 72rem; margin: 0 auto; }
+.accueil h2 {
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--bleu-nuit);
+  margin: 0 0 1rem;
+}
+.accueil .intro { color: var(--texte-doux); max-width: 30rem; margin: 0; }
+
+.accueil .services-grille {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.accueil .services-titre { position: sticky; top: 6rem; }
+.accueil .services-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait); }
+.accueil .services-liste li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+.accueil .picto {
+  width: 3rem; height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--bleu-pale);
+  color: var(--bleu);
+  display: grid; place-items: center;
+  font-size: 1.4rem;
+}
+.accueil .services-liste h3 { font-family: var(--titre); font-size: 1.2rem; margin: 0 0 0.25rem; color: var(--bleu-nuit); }
+.accueil .services-liste p { margin: 0; color: var(--texte-doux); }
+
+.accueil .profils { background: var(--bleu-pale); }
+.accueil .profils-ligne {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.accueil .profil { border-left: 4px solid var(--bleu); padding-left: 1.25rem; }
+.accueil .profil h3 { font-family: var(--titre); margin: 0 0 0.4rem; font-size: 1.25rem; color: var(--bleu-nuit); }
+.accueil .profil p { margin: 0; color: var(--texte-doux); }
+
+.accueil .appel { text-align: center; }
+.accueil .appel .intro { margin: 0 auto 1.75rem; }
+.accueil .appel .btn-plein { background: var(--bleu); color: var(--blanc); }
+.accueil .appel .btn-plein:hover { background: var(--bleu-nuit); }
+
+.accueil footer {
+  background: var(--bleu-nuit);
+  color: #c9d8f5;
+  padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+}
+.accueil .pied { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
+.accueil footer a { color: var(--blanc); }
+.accueil footer p { margin: 0.2rem 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .accueil .burger { display: block; }
+  .accueil .menu {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem clamp(1.25rem, 5vw, 4rem) 1rem;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--trait);
+  }
+  .accueil .menu.ouvert { display: flex; }
+  .accueil .menu .btn-connexion { margin: 0.5rem 0 0; text-align: center; }
+  .accueil .services-grille, .accueil .profils-ligne { grid-template-columns: 1fr; }
+  .accueil .services-titre { position: static; }
+  .accueil .hero {
+    background:
+      linear-gradient(180deg, rgba(10, 42, 94, 0.88) 0%, rgba(21, 83, 199, 0.7) 100%),
+      url("/eleve.jpeg") center / cover no-repeat,
+      var(--bleu-nuit);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .accueil * { transition: none !important; }
+}
