@@ -11,6 +11,8 @@ import { AuthProvider } from "./services/auth.jsx";
 import { useAuth } from "./services/authContext.js";
 import { useDataMode } from "./services/dataMode.js";
 import UsersPage from "./pages/UsersPage.jsx";
+import Eleves from "./pages/Eleves.jsx";
+import Inscriptions from "./pages/Inscriptions.jsx";
 import {
   EvaluationsPage,
   GradesPage,
@@ -64,7 +66,8 @@ function App() {
         <Route path="/notifications" element={<DashboardPage><NotificationsPage /></DashboardPage>} />
         <Route path="/parametres" element={<DashboardPage><SettingsPage /></DashboardPage>} />
         <Route path="/utilisateurs" element={<DashboardPage><UsersPage /></DashboardPage>} />
-
+        <Route path="/eleves"element={<DashboardPage><Eleves /></DashboardPage>} />
+        <Route path="/inscriptions"element={<DashboardPage><Inscriptions /></DashboardPage>} />
         <Route path="*" element={<DashboardPage><PlaceholderPage /></DashboardPage>} />
       </Routes>
       </AuthProvider>

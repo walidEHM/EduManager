@@ -1,0 +1,211 @@
+.eleves-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.eleves-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.eleve-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+}
+
+.eleve-stat svg {
+    color: var(--primary-color, #2563eb);
+}
+
+.eleve-stat div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.eleve-stat span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.eleve-stat strong {
+    font-size: 23px;
+}
+
+.eleves-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+}
+
+.eleves-toolbar svg {
+    color: #64748b;
+}
+
+.eleves-toolbar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+}
+
+.eleves-table-card {
+    padding: 20px;
+}
+
+.eleves-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.eleves-table-heading h2 {
+    font-size: 18px;
+}
+
+.eleves-table-heading span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.eleves-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.eleves-actions button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #64748b;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.eleves-actions button:hover {
+    background: #f1f5f9;
+    color: #2563eb;
+}
+
+.eleves-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.eleves-modal {
+    width: 100%;
+    max-width: 550px;
+    padding: 25px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.eleves-modal header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.eleves-modal header p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.eleves-modal header button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.eleves-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.eleves-modal label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.eleves-modal input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    outline: none;
+}
+
+.eleves-modal input:focus {
+    border-color: #2563eb;
+}
+
+.eleves-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.eleves-modal footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.eleves-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eleves-alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.eleves-alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.eleves-alert button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .eleves-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .eleves-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eleves-table-card {
+        padding: 12px;
+    }
+
+}

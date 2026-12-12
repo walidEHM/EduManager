@@ -343,7 +343,7 @@ function GradesPage() {
   useEffect(() => {
     if (dataMode !== "api" || !evaluation?.id || !evaluation.id_annee_scolaire) return;
     let active = true;
-    Promise.all([api.get("/inscriptions", { params: { id_classe: evaluation.id_classe, id_annee_scolaire: evaluation.id_annee_scolaire } }), api.get("/notes", { params: { id_evaluation: evaluation.id } })]).then(([rosterResponse, noteResponse]) => {
+    Promise.all([api.get("/inscriptions", { params: { id_evaluation: evaluation.id } }), api.get("/notes", { params: { id_evaluation: evaluation.id } })]).then(([rosterResponse, noteResponse]) => {
       if (!active) return;
       if (rosterResponse.data?.success !== true || noteResponse.data?.success !== true) throw new Error("Le serveur n’a pas renvoyé la liste de classe et les notes.");
       const nextRoster = (rosterResponse.data.data || []).map((row) => ({ id: String(row.id_eleve), matricule: row.matricule, name: `${row.prenom_eleve} ${row.nom_eleve}`, className: row.classe }));
@@ -461,7 +461,25 @@ function PeriodsPage() {
     setEditingId(null);
     setFormError("");
   };
-  const visiblePeriods = periods.filter((item) => (item.schoolYear || "2026-2027") === schoolYear && (viewType === "Semestres" ? item.name.toLowerCase().includes("semestre") : !item.name.toLowerCase().includes("semestre")));
+  
+  const visiblePeriods = periods.filter((item) => {
+    const sameYear = (item.schoolYear || "2026-2027") === schoolYear;
+
+    // Déterminer le type de période
+    const type = (item.type || (
+      item.name?.toLowerCase().includes("semestre")
+        ? "semestre"
+        : "trimestre"
+    )).toLowerCase();
+
+    // Déterminer le type sélectionné
+    const selectedType = viewType === "Semestres"
+      ? "semestre"
+      : "trimestre";
+
+    return sameYear && type === selectedType;
+  });
+
   const setActive = (periodId) => setPeriods((list) => list.map((item) => ({ ...item, status: item.id === periodId ? "En cours" : item.status === "En cours" ? "À venir" : item.status })));
   const editPeriod = (period) => { setForm({ name: period.name, start: period.start, end: period.end }); setEditingId(period.id); setFormError(""); setShowForm(true); };
   const formatDate = (value) => value ? new Date(value + "T00:00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }) : "—";
@@ -483,7 +501,7 @@ function ValidationPage() {
   const dataMode = useDataMode();
   const studentList = useStudents();
   const [allEvaluations] = useStoredState("edumanager.evaluations.v1", initialEvaluations);
-  const [grades] = useStoredState("edumanager.grades.v1", initialGrades);
+  const [grades, setGrades] = useStoredState("edumanager.grades.v1", initialGrades);
   const [submittedIds] = useStoredState("edumanager.submitted.v1", initialEvaluations.map((item) => item.id));
   const [validated, setValidated] = useStoredState("edumanager.validated.v1", []);
   const [rejected, setRejected] = useStoredState("edumanager.rejected.v1", []);

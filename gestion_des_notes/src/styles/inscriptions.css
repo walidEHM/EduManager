@@ -1,0 +1,143 @@
+.inscriptions-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.inscriptions-stats article {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+}
+
+.inscriptions-stats span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inscriptions-stats strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.inscriptions-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+}
+
+.inscriptions-toolbar input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.inscriptions-table-card {
+    padding: 20px;
+}
+
+.inscriptions-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.inscriptions-heading span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inscription-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.inscription-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.inscription-modal header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.inscription-modal header p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.inscription-modal header button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.inscription-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.inscription-modal label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.inscription-modal input,
+.inscription-modal select {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: white;
+    width: 100%;
+}
+
+.inscription-modal footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.inscription-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.inscription-alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.inscription-alert.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.inscription-alert button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}

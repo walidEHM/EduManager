@@ -71,6 +71,16 @@ const menuItems = [
     notification: true
   },
   {
+  name: "Gestion des élèves",
+  path: "/eleves",
+  icon: Users
+  },
+  {
+    name: "Inscriptions",
+    path: "/inscriptions",
+    icon: ClipboardList
+  },
+  {
     name: "Utilisateurs",
     path: "/utilisateurs",
     icon: Users
@@ -79,7 +89,7 @@ const menuItems = [
     name: "Paramètres",
     path: "/parametres",
     icon: Settings
-  }
+  } 
 ];
 
 function Sidebar() {
