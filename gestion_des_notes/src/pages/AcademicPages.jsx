@@ -341,7 +341,7 @@ function GradesPage() {
     setSaved(false);
   };
   useEffect(() => {
-    if (dataMode !== "api" || !evaluation?.id || !evaluation.id_annee_scolaire) return;
+    if (dataMode !== "api" || !evaluation?.id) return;
     let active = true;
     Promise.all([api.get("/inscriptions", { params: { id_evaluation: evaluation.id } }), api.get("/notes", { params: { id_evaluation: evaluation.id } })]).then(([rosterResponse, noteResponse]) => {
       if (!active) return;
@@ -354,7 +354,7 @@ function GradesPage() {
       setApiError("");
     }).catch((err) => { if (active) { setRoster([]); setApiError(err.message || "Chargement des élèves et des notes impossible."); } });
     return () => { active = false; };
-  }, [dataMode, evaluation?.id, evaluation?.id_classe, evaluation?.id_annee_scolaire]);
+  }, [dataMode, evaluation?.id, setGrades, setObservations]);
   const saveGrades = async (event) => {
     event.preventDefault();
     if (dataMode !== "api") { setSaved(true); return; }
