@@ -149,7 +149,7 @@ class Utilisateur
         } catch(Throwable $e) { if($this->pdo->inTransaction()) $this->pdo->rollBack(); throw $e; }
     }
 
-    public function modifier(int $id,string $email,int $idRole,?int $idEleve,?int $idProfesseur,?int $idParent,string $nom,string $prenom,?string $telephone,array $enfants=[]): bool
+    public function modifier(int $id, ?string $email, int $idRole, ?int $idEleve, ?int $idProfesseur, ?int $idParent, string $nom, string $prenom, ?string $telephone, array $enfants=[]): bool
     {
         $this->pdo->beginTransaction();
         try {
@@ -221,5 +221,30 @@ class Utilisateur
             $q=$this->pdo->prepare('DELETE FROM utilisateur WHERE id=:id'); $q->execute(['id'=>$id]);
             $this->pdo->commit(); return true;
         } catch(Throwable $e) { if($this->pdo->inTransaction()) $this->pdo->rollBack(); throw $e; }
+    }
+    public function creerEleveSansInvitation(
+        string $nom,
+        string $prenom,
+        ?string $telephone = null
+    ): int {
+
+        $this->pdo->beginTransaction();
+
+        try {
+
+            $idEleve = $this->creerProfilEleve($nom, $prenom);
+
+            $this->pdo->commit();
+
+            return $idEleve;
+
+        } catch (Throwable $e) {
+
+        if ($this->pdo->inTransaction()) {
+            $this->pdo->rollBack();
+        }
+
+        throw $e;
+        }
     }
 }

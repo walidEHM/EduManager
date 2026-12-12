@@ -17,7 +17,22 @@ try {
             $role=(int)$u['id_role'];
             if($role===ROLE_ENSEIGNANT && (empty($u['id_professeur']) || !professeurEnseigneEvaluation($pdo,(int)$u['id_professeur'],$idEvaluation))) repondreErreur('Vous n’êtes pas affecté à cette évaluation.',403);
             if(!in_array($role,[ROLE_DIRECTEUR,ROLE_ADMIN_PEDAGOGIQUE,ROLE_ENSEIGNANT],true)) repondreErreur('Accès interdit.',403);
-            $q=$pdo->prepare('SELECT e.id AS id,e.id AS id_eleve,e.matricule,e.nom,e.prenom FROM inscription i JOIN eleve e ON e.id=i.id_eleve WHERE i.id_classe=:c AND i.id_annee_scolaire=:a ORDER BY e.nom,e.prenom');
+            
+            $q = $pdo->prepare('
+                SELECT
+                    e.id AS id_eleve,
+                    e.matricule,
+                    e.nom AS nom_eleve,
+                    e.prenom AS prenom_eleve,
+                    c.libelle AS classe
+                FROM inscription i
+                JOIN eleve e ON e.id = i.id_eleve
+                JOIN classe c ON c.id = i.id_classe
+                WHERE i.id_classe = :c
+                AND i.id_annee_scolaire = :a
+                ORDER BY e.nom, e.prenom
+            ');
+
             $q->execute(['c'=>$ev['id_classe'],'a'=>$ev['id_annee_scolaire']]); repondreSucces($q->fetchAll());
         }
         if(isset($_GET['id_eleve'])) {
@@ -30,7 +45,12 @@ try {
         verifierRole([ROLE_DIRECTEUR,ROLE_ADMIN_PEDAGOGIQUE]);
         repondreSucces($modele->obtenirToutes());
     }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifierRole([ROLE_DIRECTEUR, ROLE_ADMIN_PEDAGOGIQUE]);
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
     verifierRole([ROLE_DIRECTEUR]);
+    }
     if($_SERVER['REQUEST_METHOD']==='POST') {
         $d=json_decode(file_get_contents('php://input'),true);
         if(!is_array($d)) repondreErreur('Données JSON invalides.',400);
@@ -49,6 +69,8 @@ try {
     }
     header('Allow: GET, POST, DELETE');
     repondreErreur('Méthode HTTP non autorisée.',405);
+} catch (InvalidArgumentException $e) {
+    repondreErreur($e->getMessage(), 400);
 } catch(PDOException $e) {
     if($e->getCode()==='23000') repondreErreur('Cet élève possède déjà une inscription pour cette année, ou une référence est invalide.',409);
     error_log($e->getMessage());

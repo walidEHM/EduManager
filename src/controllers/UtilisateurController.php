@@ -12,12 +12,30 @@ $methode=$_SERVER['REQUEST_METHOD'];
 $obtenirDonnees=static function(): array { $d=json_decode(file_get_contents('php://input'),true); if(!is_array($d)) repondreErreur('Données JSON invalides.',400); return $d; };
 $identifiant=static function(mixed $v): int { $id=filter_var($v,FILTER_VALIDATE_INT); if($id===false||$id===null||$id<1) repondreErreur('Identifiant invalide.',400); return (int)$id; };
 $roleId=static function(string $label) use($pdo): int { $q=$pdo->prepare('SELECT id FROM role WHERE LOWER(libelle)=LOWER(:label) LIMIT 1'); $q->execute(['label'=>trim($label)]); $id=$q->fetchColumn(); if(!$id) repondreErreur('Rôle introuvable dans la base.',422); return (int)$id; };
-$validerProfil=static function(array $d): array {
-    $nom=trim((string)($d['nom']??$d['lastName']??'')); $prenom=trim((string)($d['prenom']??$d['firstName']??''));
-    $email=trim((string)($d['email']??'')); $telephone=trim((string)($d['telephone']??''));
-    if($nom===''||$prenom===''||mb_strlen($nom)>50||mb_strlen($prenom)>50) repondreErreur('Le nom et le prénom sont obligatoires (50 caractères maximum).',422);
-    if(!filter_var($email,FILTER_VALIDATE_EMAIL)||mb_strlen($email)>100) repondreErreur('Adresse e-mail invalide.',422);
-    return [$nom,$prenom,$email,$telephone!==''?$telephone:null];
+$validerProfil = static function (array $d, bool $emailObligatoire = true): array {
+    $nom = trim((string)($d['nom'] ?? $d['lastName'] ?? ''));
+    $prenom = trim((string)($d['prenom'] ?? $d['firstName'] ?? ''));
+    $email = trim((string)($d['email'] ?? ''));
+    $telephone = trim((string)($d['telephone'] ?? ''));
+
+    if ($nom === '' || $prenom === '' || mb_strlen($nom) > 50 || mb_strlen($prenom) > 50) {
+        repondreErreur('Le nom et le prénom sont obligatoires (50 caractères maximum).', 422);
+    }
+
+    if ($emailObligatoire && $email === '') {
+        repondreErreur('L’adresse e-mail est obligatoire pour envoyer une invitation.', 422);
+    }
+
+    if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 100)) {
+        repondreErreur('Adresse e-mail invalide.', 422);
+    }
+
+    return [
+        $nom,
+        $prenom,
+        $email !== '' ? $email : null,
+        $telephone !== '' ? $telephone : null
+    ];
 };
 try {
  switch($methode) {
@@ -25,19 +43,101 @@ try {
    if(isset($_GET['id'])) { $u=$modele->obtenirParId($identifiant($_GET['id'])); if(!$u) repondreErreur('Utilisateur introuvable.',404); repondreSucces($u); }
    repondreSucces($modele->obtenirTous());
   case 'POST':
-   $d=$obtenirDonnees(); [$nom,$prenom,$email,$tel]=$validerProfil($d); $idRole=$roleId((string)($d['role']??''));
-   if(!in_array($idRole,[ROLE_ADMIN_PEDAGOGIQUE,ROLE_ENSEIGNANT,ROLE_ELEVE,ROLE_PARENT],true)) repondreErreur('Ce rôle ne peut pas être attribué par invitation.',403);
-   $idEleve=null;
-   $enfants=$d['enfants']??[]; if($idRole===ROLE_PARENT&&!is_array($enfants)) repondreErreur('La liste des enfants est invalide.',422);
-   $jeton=bin2hex(random_bytes(32)); $hash=hash('sha256',$jeton); $expiration=date('Y-m-d H:i:s',time()+48*3600); $expediteur=obtenirUtilisateurConnecte();
-   $id=$modele->creerInvitation($email,$idRole,$hash,$expiration,(int)$expediteur['id'],$nom,$prenom,$idEleve,$enfants,$tel);
-   try { (new EmailService())->envoyerInvitation($email,$jeton); }
-   catch(Throwable $e) { try{$modele->annulerCreationInvitation($id);}catch(Throwable $cleanup){error_log($cleanup->getMessage());} throw $e; }
-   repondreSucces(['id'=>$id,'message'=>'Invitation créée et envoyée. Le lien est valable 48 heures.'],201);
+
+    $d = $obtenirDonnees();
+
+    // Identifier le rôle avant de valider l'adresse e-mail.
+    $idRole = $roleId((string)($d['role'] ?? ''));
+
+    if (!in_array($idRole, [
+        ROLE_ADMIN_PEDAGOGIQUE,
+        ROLE_ENSEIGNANT,
+        ROLE_ELEVE,
+        ROLE_PARENT
+    ], true)) {
+        repondreErreur(
+            'Ce rôle ne peut pas être attribué par invitation.',
+            403
+        );
+    }
+
+    // Cas particulier : élève sans adresse e-mail.
+    if (
+        $idRole === ROLE_ELEVE &&
+        trim((string)($d['email'] ?? '')) === ''
+    ) {
+
+        [$nom, $prenom, $email, $tel] = $validerProfil($d, false);
+
+        // Créer uniquement le profil scolaire.
+        // Aucun compte utilisateur et aucune invitation.
+        $idEleve = $modele->creerEleveSansInvitation(
+            $nom,
+            $prenom,
+            $tel
+        );
+
+        repondreSucces([
+            'id_eleve' => $idEleve,
+            'message' => 'Profil scolaire créé avec succès. Aucun compte de connexion n’a été créé.'
+        ], 201);
+    }
+
+    // Pour tous les autres cas, l'e-mail reste obligatoire.
+    [$nom, $prenom, $email, $tel] = $validerProfil($d);
+
+    $idEleve = null;
+    $enfants = $d['enfants'] ?? [];
+
+    if ($idRole === ROLE_PARENT && !is_array($enfants)) {
+        repondreErreur('La liste des enfants est invalide.', 422);
+    }
+
+    $jeton = bin2hex(random_bytes(32));
+    $hash = hash('sha256', $jeton);
+    $expiration = date('Y-m-d H:i:s', time() + 48 * 3600);
+    $expediteur = obtenirUtilisateurConnecte();
+
+    $id = $modele->creerInvitation(
+        $email,
+        $idRole,
+        $hash,
+        $expiration,
+        (int)$expediteur['id'],
+        $nom,
+        $prenom,
+        $idEleve,
+        $enfants,
+        $tel
+    );
+
+    try {
+        (new EmailService())->envoyerInvitation($email, $jeton);
+
+    } catch (Throwable $e) {
+
+        try {
+            $modele->annulerCreationInvitation($id);
+
+        } catch (Throwable $cleanup) {
+            error_log($cleanup->getMessage());
+        }
+
+        throw $e;
+    }
+
+    repondreSucces([
+        'id' => $id,
+        'message' => 'Invitation créée et envoyée. Le lien est valable 48 heures.'
+    ], 201);
+
+    break;
+   
+   
   case 'PUT':
    $id=$identifiant($_GET['id']??null); $existant=$modele->obtenirParId($id); if(!$existant) repondreErreur('Utilisateur introuvable.',404);
    if((int)$existant['id_role']===ROLE_DIRECTEUR) repondreErreur('Le compte Directeur est protégé.',403);
-   $d=$obtenirDonnees(); [$nom,$prenom,$email,$tel]=$validerProfil($d);
+   $d=$obtenirDonnees(); $emailObligatoire = ((int)$existant['id_role'] !== ROLE_ELEVE);[$nom, $prenom, $email, $tel] = $validerProfil($d, $emailObligatoire);
    if($existant['statut']==='en_attente' && $email!==$existant['email']) repondreErreur('Pour modifier l’e-mail d’une invitation en attente, annulez puis renvoyez une invitation.',409);
    $idRole=isset($d['id_role'])?$identifiant($d['id_role']):$roleId((string)($d['role']??$existant['role']));
    if(!in_array($idRole,[ROLE_ADMIN_PEDAGOGIQUE,ROLE_ENSEIGNANT,ROLE_ELEVE,ROLE_PARENT],true)) repondreErreur('Le rôle demandé n’est pas autorisé.',403);
